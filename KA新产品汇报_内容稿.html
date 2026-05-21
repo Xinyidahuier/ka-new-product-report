@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KA新产品方案汇报 · 内容稿</title>
+<style>
+  :root {
+    --navy: #1B2A4A;
+    --gold: #D4A843;
+    --gold-light: #FFF8ED;
+    --green: #1E8449;
+    --green-light: #E8F8F0;
+    --red: #C0392B;
+    --red-light: #FDEDEC;
+    --blue: #2471A3;
+    --blue-light: #EBF5FB;
+    --orange: #D35400;
+    --orange-light: #FFF3E0;
+    --text: #1B2A4A;
+    --text-mid: #5A6178;
+    --text-light: #8B92A8;
+    --border: #E0E0E0;
+    --bg: #F5F6FA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+  .doc-header { background: var(--navy); color: white; padding: 40px 32px; border-radius: 12px; margin-bottom: 24px; }
+  .doc-header h1 { font-size: 28px; margin-bottom: 8px; }
+  .doc-header .subtitle { color: var(--gold); font-size: 16px; }
+  .doc-header .meta { color: var(--text-light); font-size: 13px; margin-top: 12px; }
+
+  .slide { background: white; border-radius: 12px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .slide-header { background: var(--navy); padding: 14px 24px; display: flex; align-items: baseline; gap: 12px; }
+  .slide-num { background: var(--gold); color: var(--navy); font-weight: 700; font-size: 13px; padding: 2px 10px; border-radius: 4px; white-space: nowrap; }
+  .slide-title { color: white; font-size: 16px; font-weight: 600; }
+  .slide-title-en { color: var(--text-light); font-size: 12px; margin-left: 8px; }
+  .slide-body { padding: 24px; }
+
+  .en { color: var(--text-light); font-size: 13px; }
+  .note { color: var(--text-mid); font-size: 13px; font-style: italic; margin-top: 12px; padding: 8px 12px; background: #f9f9fb; border-left: 3px solid var(--gold); border-radius: 0 4px 4px 0; }
+
+  .chain { display: flex; align-items: stretch; gap: 0; margin: 16px 0; }
+  .chain-card { flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 16px 12px; text-align: center; position: relative; }
+  .chain-card .num { display: inline-block; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; color: white; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .chain-card h4 { font-size: 14px; margin-bottom: 4px; }
+  .chain-card p { font-size: 12px; color: var(--text-mid); }
+  .chain-arrow { display: flex; align-items: center; padding: 0 4px; font-size: 20px; color: var(--gold); font-weight: 700; }
+
+  .callout { border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  .callout-gold { background: var(--gold-light); border: 1px solid var(--gold); }
+  .callout-red { background: var(--red-light); border: 1px solid var(--red); }
+  .callout-green { background: var(--green-light); border: 1px solid var(--green); }
+  .callout-blue { background: var(--blue-light); border: 1px solid var(--blue); }
+  .callout-orange { background: var(--orange-light); border: 1px solid var(--orange); }
+  .callout h4 { margin-bottom: 6px; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .compare-card { border-radius: 8px; padding: 16px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th { background: var(--navy); color: white; padding: 8px 10px; text-align: center; font-weight: 600; font-size: 13px; white-space: nowrap; }
+  td { padding: 6px 10px; text-align: center; border: 1px solid var(--border); white-space: nowrap; }
+  tr:nth-child(even) td { background: #f9f9fb; }
+  tr.flash td { background: var(--green-light); color: var(--green); font-weight: 700; }
+  tr.gap td { background: var(--red-light); color: var(--red); font-weight: 700; }
+  td:first-child { text-align: left; font-weight: 600; }
+
+  .alloc-table th { padding: 6px 8px; font-size: 12px; line-height: 1.3; }
+  .alloc-table td { padding: 5px 8px; font-size: 13px; }
+  .region-label { display:inline-block; padding:4px 14px; border-radius:4px; font-size:14px; font-weight:700; margin-top:18px; margin-bottom:4px; border-bottom:none; }
+
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .col-card { border-radius: 8px; border: 1px solid var(--border); overflow: hidden; }
+  .col-card-header { padding: 12px 16px; color: white; font-weight: 700; font-size: 15px; text-align: center; }
+  .col-card-body { padding: 16px; }
+  .col-card-body ul { padding-left: 18px; margin: 8px 0; }
+  .col-card-body li { margin-bottom: 4px; font-size: 13px; }
+  .col-card-footer { text-align: center; padding: 10px; font-weight: 700; font-size: 15px; border-top: 1px solid var(--border); }
+
+  .flow-row { display: flex; align-items: flex-start; gap: 0; margin: 12px 0; }
+  .flow-cell { display: flex; flex-direction: column; align-items: center; width: 150px; }
+  .flow-box { border-radius: 8px; padding: 6px 10px; text-align: center; width: 100%; height: 54px; display: flex; flex-direction: column; justify-content: center; line-height: 1.1; }
+  .flow-label { font-size: 11px; color: var(--text-mid); margin-top: 4px; text-align: center; }
+  .flow-arrow { padding: 0 4px; font-size: 18px; color: var(--gold); font-weight: 700; height: 54px; display: flex; align-items: center; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+  .phase { border-radius: 8px; border: 1px solid var(--border); overflow: hidden; }
+  .phase-header { padding: 10px 12px; color: white; font-weight: 700; text-align: center; font-size: 14px; }
+  .phase-body { padding: 12px; font-size: 13px; }
+  .phase-body p { margin-bottom: 4px; }
+
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+
+  .pros { color: var(--green); }
+  .cons { color: var(--red); }
+
+  h3 { font-size: 16px; margin: 16px 0 8px; color: var(--navy); border-bottom: 2px solid var(--gold); padding-bottom: 4px; display: inline-block; }
+
+  .key-number { font-size: 24px; font-weight: 700; color: var(--green); }
+
+  @media (max-width: 768px) {
+    .chain { flex-direction: column; }
+    .chain-arrow { transform: rotate(90deg); justify-content: center; padding: 4px 0; }
+    .compare, .three-col, .two-col, .timeline { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    .slide { break-inside: avoid; page-break-inside: avoid; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Document Header -->
+<div class="doc-header">
+  <h1>Flash VIP · KA新产品方案</h1>
+  <div class="subtitle">快递 + 时效保障 + 安心保价 · 门店专属服务</div>
+  <div class="meta">Flash Express · 2026 · 内容稿（确认后制作PPT）</div>
+</div>
+
+<!-- P1: 封面 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">P1</span>
+    <span class="slide-title">封面 <span class="slide-title-en">Cover</span></span>
+  </div>
+  <div class="slide-body">
+    <p style="font-size:28px; font-weight:700; color:var(--navy);">Flash VIP</p>
+    <p style="font-size:16px; color:var(--gold); font-weight:600; margin-top:8px;">快递 + 时效保障 + 安心保价 · 门店专属服务</p>
+    <p class="en">Express + Speed Guarantee + Care Insurance · Shop-Exclusive Value Service</p>
+    <p style="margin-top:16px; color:var(--text-mid); font-size:14px;">让门店赚得更多，让客户寄得安心</p>
+    <p class="en">More earnings for shops, more peace of mind for customers</p>
+    <p style="margin-top:12px; color:var(--text-light);">Flash Express · KA新产品方案 · 2026</p>
+  </div>
+</div>
+
+<!-- P2: 背景 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">P2</span>
+    <span class="slide-title">背景：要解决的问题 <span class="slide-title-en">Background: The Problem We're Solving</span></span>
+  </div>
+  <div class="slide-body">
+
+    <div class="chain">
+      <div class="chain-card">
+        <div class="num" style="background:var(--blue)">1</div>
+        <h4 style="color:var(--blue)">终端客户</h4>
+        <p class="en">End Customer</p>
+        <p>选择哪个快递<br>很大程度听门店推荐</p>
+      </div>
+      <div class="chain-arrow">›</div>
+      <div class="chain-card">
+        <div class="num" style="background:var(--orange)">2</div>
+        <h4 style="color:var(--orange)">门店</h4>
+        <p class="en">Shop</p>
+        <p>推哪个产品<br>取决于能赚多少钱</p>
+      </div>
+      <div class="chain-arrow">›</div>
+      <div class="chain-card">
+        <div class="num" style="background:var(--red)">3</div>
+        <h4 style="color:var(--red)">问题：Flash门店赚得少</h4>
+        <p class="en">Problem: Low Shop Margin</p>
+        <p>门店没有动力推Flash</p>
+      </div>
+      <div class="chain-arrow">›</div>
+      <div class="chain-card">
+        <div class="num" style="background:var(--green)">4</div>
+        <h4 style="color:var(--green)">目标</h4>
+        <p class="en">Objective</p>
+        <p>新产品提高门店收入<br>让门店主动推Flash</p>
+      </div>
+    </div>
+
+    <h3>现状：门店收入对比（1kg BKK）<span class="en" style="margin-left:8px;">Current Shop Margin Comparison</span></h3>
+    <table>
+      <tr><th>快递公司</th><th>终端售价 THB</th><th>门店获利 THB</th><th>对比Flash</th></tr>
+      <tr><td>TP</td><td>30</td><td><strong>6</strong></td><td style="color:var(--red); font-weight:700;">比Flash多 1.5</td></tr>
+      <tr><td>KEX</td><td>24</td><td><strong>5</strong></td><td style="color:var(--red); font-weight:700;">比Flash多 0.5</td></tr>
+      <tr style="background:var(--red-light);"><td style="color:var(--red); font-weight:700;">Flash（现有）</td><td>25</td><td style="color:var(--red); font-weight:700;">4.5</td><td style="color:var(--red);">最低</td></tr>
+    </table>
+    <div class="note">* 基准：Flash返点约18%，TP返点约5%+固定分成，KEX返点约8%+固定分成。门店获利 = 返点收入 + 固定分成。</div>
+
+    <div class="callout callout-gold">
+      <strong>核心逻辑 Core Logic：</strong><br>
+      <span style="color:var(--gold); font-weight:600;">推出Flash VIP› 提高终端售价 › 扣除保障成本后增量收入给门店 › 门店赚得比竞对多 › 门店主动推Flash › 抢竞对单量</span><br>
+      <span class="en">Launch Flash VIP › Raise end price › Extra margin (after coverage cost) to shops › Shops earn more › Shops push Flash › Win volumes</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- P3: 新产品概述 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">P3</span>
+    <span class="slide-title">Flash VIP 产品概述 <span class="slide-title-en">Product Overview</span></span>
+  </div>
+  <div class="slide-body">
+
+    <h3>一、定价与分成逻辑 <span class="en">Pricing & Commission Logic</span></h3>
+    <div class="callout callout-gold">
+      终端售价在现有基础上提价 › 提价部分扣除Flash保障成本（Speed + Care）› <strong>剩余全部作为佣金返还门店</strong><br>
+      门店总收入 = 原有返点收入 + 新产品佣金，在绝大多数公斤段和区域全面领先竞对<br>
+      <span class="en">End price increased › Deduct Flash coverage cost › Remaining as commission to shops › Shop total income leads competitors</span>
+    </div>
+
+    <h3 style="margin-top:20px;">二、产品服务 <span class="en">Product Services</span></h3>
+    <div class="three-col" style="align-items:stretch;">
+      <div class="col-card" style="display:flex; flex-direction:column;">
+        <div class="col-card-header" style="background:var(--green)">安心送 · 有保障<br><span style="font-size:11px; font-weight:400;">SafeSend · Care Insurance</span></div>
+        <div class="col-card-body" style="flex:1;">
+          <ul>
+            <li>最高赔付 <strong>5,000 THB</strong></li>
+            <li>远超同行 2,000 THB 上限</li>
+            <li>专为中高端寄递物品保驾护航</li>
+            <li>花小钱，买安心</li>
+            <li>适合镀金制品、家乡特产等有价值物品</li>
+          </ul>
+        </div>
+        <div class="col-card-footer" style="color:var(--green)">「安心送，有保障」</div>
+      </div>
+      <div class="col-card" style="display:flex; flex-direction:column;">
+        <div class="col-card-header" style="background:var(--gold)">时效保障 · Speed<br><span style="font-size:11px; font-weight:400;">Speed Guarantee</span></div>
+        <div class="col-card-body" style="flex:1;">
+          <ul>
+            <li>默认包含Speed服务</li>
+            <li>时效承诺与现有标准一致</li>
+            <li>未在承诺时效内送达，退还全额运费</li>
+            <li>线上提交理赔，直赔寄件人</li>
+          </ul>
+        </div>
+        <div class="col-card-footer" style="color:var(--gold)">「准时达，超时赔」</div>
+      </div>
+      <div class="col-card" style="display:flex; flex-direction:column;">
+        <div class="col-card-header" style="background:var(--blue)">门店专属服务<br><span style="font-size:11px; font-weight:400;">Shop Exclusive Service</span></div>
+        <div class="col-card-body" style="flex:1;">
+          <ul>
+            <li>门店一站式服务体验</li>
+            <li>帮查件、帮理赔、现场解决问题</li>
+            <li>买了Flash VIP = 有专人照顾</li>
+            <li>门店高分成，更有动力服务好客户</li>
+            <li>服务体验全面升级，领先竞对</li>
+          </ul>
+        </div>
+        <div class="col-card-footer" style="color:var(--blue)">「到店享，有人管」</div>
+      </div>
+    </div>
+
+    <div class="note">注 Note：Speed服务为默认包含，时效承诺与现有标准一致。标准快递服务为基础底层，不再单独展示。</div>
+  </div>
+</div>
+
+<!-- P4: 价格体系 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">P4</span>
+    <span class="slide-title">新产品价格与增额部分分配 <span class="slide-title-en">VIP Pricing & Increment Allocation</span></span>
+  </div>
+  <div class="slide-body">
+
+    <div class="callout callout-green" style="margin-bottom:20px;">
+      <strong>新产品减去旧产品增加的金额，除了覆盖Flash的保障成本，其他都给到了卖产品的门店。</strong><br>
+      <span class="en">Aside from covering Flash's coverage cost, all incremental revenue from the new product is allocated to the shops selling the product.</span>
+    </div>
+
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="font-size:24px; font-weight:700; letter-spacing:2px; color:var(--navy);">
+        <span style="color:var(--red);">N</span> − <span style="color:var(--text-mid);">O</span> = <span style="color:var(--gold);">R</span> = <span style="color:var(--navy);">F</span> + <span style="color:var(--green);">S</span>
+      </div>
+      <div style="font-size:12px; color:var(--text-mid); margin-top:6px;">
+        <span style="color:var(--red);">N 新产品价格</span> &nbsp;−&nbsp; <span style="color:var(--text-mid);">O 当前价格</span> &nbsp;=&nbsp; <span style="color:var(--gold);">R 差额</span> &nbsp;=&nbsp; <span style="color:var(--navy);">F Flash保障成本</span> &nbsp;+&nbsp; <span style="color:var(--green);">S 门店佣金</span>
+      </div>
+    </div>
+
+    <div class="region-label" style="background:var(--gold); color:var(--navy);">BKK 曼谷</div>
+    <table class="alloc-table">
+      <tr><th>kg</th><th>N 新产品</th><th>O 当前</th><th style="background:var(--gold); color:var(--navy);">R 新−旧</th><th>F Flash</th><th style="background:var(--green); color:white;">S 门店</th></tr>
+      <tr><td>≤1</td><td><strong>34</strong></td><td>25</td><td>9</td><td>3</td><td style="background:var(--green-light);"><strong>6</strong></td></tr>
+      <tr><td>≤2</td><td><strong>41</strong></td><td>30</td><td>11</td><td>4</td><td style="background:var(--green-light);"><strong>7</strong></td></tr>
+      <tr><td>≤3</td><td><strong>48</strong></td><td>35</td><td>13</td><td>5</td><td style="background:var(--green-light);"><strong>8</strong></td></tr>
+      <tr><td>≤4</td><td><strong>63</strong></td><td>50</td><td>13</td><td>4</td><td style="background:var(--green-light);"><strong>9</strong></td></tr>
+      <tr><td>≤5</td><td><strong>75</strong></td><td>60</td><td>15</td><td>5</td><td style="background:var(--green-light);"><strong>10</strong></td></tr>
+      <tr><td>≤6</td><td>80</td><td>65</td><td>15</td><td>4</td><td style="background:var(--green-light);">11</td></tr>
+      <tr><td>≤7</td><td>98</td><td>80</td><td>18</td><td>6</td><td style="background:var(--green-light);">12</td></tr>
+      <tr><td>≤8</td><td>116</td><td>95</td><td>21</td><td>8</td><td style="background:var(--green-light);">13</td></tr>
+      <tr><td>≤9</td><td>132</td><td>110</td><td>22</td><td>8</td><td style="background:var(--green-light);">14</td></tr>
+      <tr><td>≤10</td><td>144</td><td>120</td><td>24</td><td>9</td><td style="background:var(--green-light);">15</td></tr>
+      <tr><td>≤11</td><td>167</td><td>135</td><td>32</td><td>13</td><td style="background:var(--green-light);">19</td></tr>
+      <tr><td>≤12</td><td>187</td><td>150</td><td>37</td><td>13</td><td style="background:var(--green-light);">24</td></tr>
+      <tr><td>≤13</td><td>205</td><td>165</td><td>40</td><td>13</td><td style="background:var(--green-light);">27</td></tr>
+      <tr><td>≤14</td><td>224</td><td>180</td><td>44</td><td>12</td><td style="background:var(--green-light);">32</td></tr>
+      <tr><td>≤15</td><td>242</td><td>195</td><td>47</td><td>11</td><td style="background:var(--green-light);">36</td></tr>
+      <tr><td>≤16</td><td>265</td><td>210</td><td>55</td><td>14</td><td style="background:var(--green-light);">41</td></tr>
+      <tr><td>≤17</td><td>284</td><td>225</td><td>59</td><td>15</td><td style="background:var(--green-light);">44</td></tr>
+      <tr><td>≤18</td><td>306</td><td>240</td><td>66</td><td>17</td><td style="background:var(--green-light);">49</td></tr>
+      <tr><td>≤19</td><td>348</td><td>255</td><td>93</td><td>40</td><td style="background:var(--green-light);">53</td></tr>
+      <tr><td>≤20</td><td>363</td><td>270</td><td>93</td><td>35</td><td style="background:var(--green-light);">58</td></tr>
+    </table>
+
+    <div class="region-label" style="background:var(--navy); color:white;">UPC 外府</div>
+    <table class="alloc-table">
+      <tr><th>kg</th><th>N 新产品</th><th>O 当前</th><th style="background:var(--gold); color:var(--navy);">R 新−旧</th><th>F Flash</th><th style="background:var(--green); color:white;">S 门店</th></tr>
+      <tr><td>≤1</td><td><strong>39</strong></td><td>33</td><td>6</td><td>3</td><td style="background:var(--green-light);"><strong>3</strong></td></tr>
+      <tr><td>≤2</td><td><strong>46</strong></td><td>38</td><td>8</td><td>3</td><td style="background:var(--green-light);"><strong>5</strong></td></tr>
+      <tr><td>≤3</td><td><strong>57</strong></td><td>43</td><td>14</td><td>6</td><td style="background:var(--green-light);"><strong>8</strong></td></tr>
+      <tr><td>≤4</td><td><strong>67</strong></td><td>50</td><td>17</td><td>8</td><td style="background:var(--green-light);"><strong>9</strong></td></tr>
+      <tr><td>≤5</td><td><strong>78</strong></td><td>60</td><td>18</td><td>8</td><td style="background:var(--green-light);"><strong>10</strong></td></tr>
+      <tr><td>≤6</td><td>90</td><td>70</td><td>20</td><td>9</td><td style="background:var(--green-light);">11</td></tr>
+      <tr><td>≤7</td><td>102</td><td>80</td><td>22</td><td>10</td><td style="background:var(--green-light);">12</td></tr>
+      <tr><td>≤8</td><td>121</td><td>95</td><td>26</td><td>13</td><td style="background:var(--green-light);">13</td></tr>
+      <tr><td>≤9</td><td>131</td><td>105</td><td>26</td><td>12</td><td style="background:var(--green-light);">14</td></tr>
+      <tr><td>≤10</td><td>144</td><td>115</td><td>29</td><td>14</td><td style="background:var(--green-light);">15</td></tr>
+      <tr><td>≤11</td><td>170</td><td>135</td><td>35</td><td>16</td><td style="background:var(--green-light);">19</td></tr>
+      <tr><td>≤12</td><td>186</td><td>145</td><td>41</td><td>17</td><td style="background:var(--green-light);">24</td></tr>
+      <tr><td>≤13</td><td>198</td><td>155</td><td>43</td><td>16</td><td style="background:var(--green-light);">27</td></tr>
+      <tr><td>≤14</td><td>215</td><td>165</td><td>50</td><td>18</td><td style="background:var(--green-light);">32</td></tr>
+      <tr><td>≤15</td><td>231</td><td>175</td><td>56</td><td>20</td><td style="background:var(--green-light);">36</td></tr>
+      <tr><td>≤16</td><td>250</td><td>190</td><td>60</td><td>19</td><td style="background:var(--green-light);">41</td></tr>
+      <tr><td>≤17</td><td>267</td><td>200</td><td>67</td><td>23</td><td style="background:var(--green-light);">44</td></tr>
+      <tr><td>≤18</td><td>280</td><td>210</td><td>70</td><td>21</td><td style="background:var(--green-light);">49</td></tr>
+      <tr><td>≤19</td><td>299</td><td>220</td><td>79</td><td>26</td><td style="background:var(--green-light);">53</td></tr>
+      <tr><td>≤20</td><td>316</td><td>230</td><td>86</td><td>28</td><td style="background:var(--green-light);">58</td></tr>
+    </table>
+
+    <div class="region-label" style="background:var(--blue); color:white;">SP 同省</div>
+    <table class="alloc-table">
+      <tr><th>kg</th><th>N 新产品</th><th>O 当前</th><th style="background:var(--gold); color:var(--navy);">R 新−旧</th><th>F Flash</th><th style="background:var(--green); color:white;">S 门店</th></tr>
+      <tr><td>≤1</td><td><strong>30</strong></td><td>22</td><td>8</td><td>4</td><td style="background:var(--green-light);"><strong>4</strong></td></tr>
+      <tr><td>≤2</td><td><strong>35</strong></td><td>25</td><td>10</td><td>5</td><td style="background:var(--green-light);"><strong>5</strong></td></tr>
+      <tr><td>≤3</td><td><strong>44</strong></td><td>30</td><td>14</td><td>6</td><td style="background:var(--green-light);"><strong>8</strong></td></tr>
+      <tr><td>≤4</td><td><strong>55</strong></td><td>40</td><td>15</td><td>6</td><td style="background:var(--green-light);"><strong>9</strong></td></tr>
+      <tr><td>≤5</td><td><strong>67</strong></td><td>50</td><td>17</td><td>7</td><td style="background:var(--green-light);"><strong>10</strong></td></tr>
+      <tr><td>≤6</td><td>71</td><td>55</td><td>16</td><td>5</td><td style="background:var(--green-light);">11</td></tr>
+      <tr><td>≤7</td><td>81</td><td>60</td><td>21</td><td>9</td><td style="background:var(--green-light);">12</td></tr>
+      <tr><td>≤8</td><td>88</td><td>65</td><td>23</td><td>10</td><td style="background:var(--green-light);">13</td></tr>
+      <tr><td>≤9</td><td>94</td><td>70</td><td>24</td><td>10</td><td style="background:var(--green-light);">14</td></tr>
+      <tr><td>≤10</td><td>101</td><td>75</td><td>26</td><td>11</td><td style="background:var(--green-light);">15</td></tr>
+      <tr><td>≤11</td><td>115</td><td>85</td><td>30</td><td>11</td><td style="background:var(--green-light);">19</td></tr>
+      <tr><td>≤12</td><td>134</td><td>95</td><td>39</td><td>15</td><td style="background:var(--green-light);">24</td></tr>
+      <tr><td>≤13</td><td>150</td><td>105</td><td>45</td><td>18</td><td style="background:var(--green-light);">27</td></tr>
+      <tr><td>≤14</td><td>165</td><td>115</td><td>50</td><td>18</td><td style="background:var(--green-light);">32</td></tr>
+      <tr><td>≤15</td><td>178</td><td>125</td><td>53</td><td>17</td><td style="background:var(--green-light);">36</td></tr>
+      <tr><td>≤16</td><td>193</td><td>140</td><td>53</td><td>12</td><td style="background:var(--green-light);">41</td></tr>
+      <tr><td>≤17</td><td>206</td><td>155</td><td>51</td><td>7</td><td style="background:var(--green-light);">44</td></tr>
+      <tr><td>≤18</td><td>221</td><td>170</td><td>51</td><td>2</td><td style="background:var(--green-light);">49</td></tr>
+      <tr><td>≤19</td><td>257</td><td>185</td><td>72</td><td>19</td><td style="background:var(--green-light);">53</td></tr>
+      <tr><td>≤20</td><td>265</td><td>200</td><td>65</td><td>7</td><td style="background:var(--green-light);">58</td></tr>
+    </table>
+
+    <div class="note" style="margin-top:16px;">* 数据参考V18版本，最终定价待确认。UPC 1kg佣金V18为3.44，此处调整为3以保持整数。</div>
+  </div>
+</div>
+
+<!-- P5: 运作模式 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">P5</span>
+    <span class="slide-title">运作模式：门店如何赚钱（以BKK 1kg为例）<span class="slide-title-en">Operating Model: How Shops Earn</span></span>
+  </div>
+  <div class="slide-body">
+
+    <h3>Mamasung渠道 Mamasung Channel</h3>
+    <div class="flow-row">
+      <div class="flow-cell">
+        <div class="flow-box" style="background:#f5f5f5; border:1px solid var(--border);">
+          <strong>寄件人</strong><br>
+          <span style="color:var(--red); font-weight:700;">支付 34</span>
+        </div>
+      </div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-cell">
+        <div class="flow-box" style="background:var(--green-light); border:1px solid var(--green);">
+          <strong style="color:var(--green)">门店</strong><br>
+          <span style="font-size:13px;">获利 <strong>10.5</strong></span>
+        </div>
+        <div class="flow-label">差价收入4.5 + 佣金6</div>
+      </div>
+      <div class="flow-arrow">23.5 ›</div>
+      <div class="flow-cell">
+        <div class="flow-box" style="background:var(--orange-light); border:1px solid var(--orange);">
+          <strong style="color:var(--orange)">Mamasung</strong><br>
+          <span style="font-size:13px;">获利 <strong>7</strong></span>
+        </div>
+        <div class="flow-label">与现有产品一致</div>
+      </div>
+      <div class="flow-arrow">16.5 ›</div>
+      <div class="flow-cell">
+        <div class="flow-box" style="background:var(--navy); color:white;">
+          <strong>Flash</strong><br>
+          <span style="font-size:13px;">收入 <strong>16.5</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <h3>Home渠道 Flash Home Channel</h3>
+    <div class="flow-row">
+      <div class="flow-cell">
+        <div class="flow-box" style="background:#f5f5f5; border:1px solid var(--border);">
+          <strong>寄件人</strong><br>
+          <span style="color:var(--red); font-weight:700;">支付 34</span>
+        </div>
+      </div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-cell">
+        <div class="flow-box" style="background:var(--green-light); border:1px solid var(--green);">
+          <strong style="color:var(--green)">门店</strong><br>
+          <span style="font-size:13px;">获利 <strong>10.5</strong></span>
+        </div>
+        <div class="flow-label">返点4.5 + 佣金6</div>
+      </div>
+      <div class="flow-arrow">23.5 ›</div>
+      <div class="flow-cell">
+        <div class="flow-box" style="background:var(--navy); color:white;">
+          <strong>Flash</strong><br>
+          <span style="font-size:13px;">收入 <strong>23.5</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="background:white; border:1px solid var(--navy);">
+      <strong>结算流程 Settlement Flow（一条线结算）</strong><br>
+      客户付款 34 ›› 门店留 10.5（返点/差价收入 + 佣金）›› 剩余 23.5 转平台（Mamasung渠道）或直接转Flash（Home渠道）<br>
+      <span class="en">Customer pays 34 ›› Shop retains 10.5 ›› Remainder 23.5 to platform/Flash</span>
+    </div>
+
+    <div class="callout callout-green">
+      <strong>门店收入变化（BKK 1kg）：</strong><br>
+      现有产品门店获利: <strong>4.5 THB</strong>（仅返点/差价收入）→ Flash VIP门店获利: <strong style="color:var(--green);">10.5 THB</strong>（返点/差价收入 + 佣金）<br>
+      <span style="font-size:12px; color:var(--text-mid);">多数公斤段比竞对（KEX/TP）高出 3~7 THB</span>
+    </div>
+  </div>
+</div>
+
+<!-- P6: 卖点包装 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">P6</span>
+    <span class="slide-title">卖点包装：如何让高价产品卖得动 <span class="slide-title-en">Selling Points</span></span>
+  </div>
+  <div class="slide-body">
+
+    <div class="callout" style="background:#f0f1f5; border:1px solid var(--navy);">
+      <strong>核心策略：</strong>从前端服务入手，强调专属服务与尊贵体验<br>
+      <span class="en">Core strategy: Lead with front-end service, emphasize exclusivity and premium experience</span>
+    </div>
+
+    <div class="three-col">
+      <div class="col-card">
+        <div class="col-card-header" style="background:var(--green)">安心感 · 保障感<br><span style="font-size:11px; font-weight:400;">Peace of Mind</span></div>
+        <div class="col-card-body">
+          <ul>
+            <li>最高赔付 <strong>5,000 THB</strong></li>
+            <li>远超同行 2,000 THB 上限</li>
+            <li>花小钱买安心</li>
+            <li>适合有价值/情感价值物品</li>
+            <li>镀金制品、家乡特产等</li>
+          </ul>
+        </div>
+        <div class="col-card-footer" style="color:var(--green)">「安心送，有保障」</div>
+      </div>
+      <div class="col-card">
+        <div class="col-card-header" style="background:var(--gold)">VIP体验 · 身份感<br><span style="font-size:11px; font-weight:400;">VIP Experience</span></div>
+        <div class="col-card-body">
+          <ul>
+            <li>新产品客户享优先处理</li>
+            <li>专属包装标识</li>
+            <li>让客户感受「被重视」</li>
+            <li>区别于普通快递体验</li>
+            <li>提升品牌高端感</li>
+          </ul>
+        </div>
+        <div class="col-card-footer" style="color:var(--gold)">「优先达，被重视」</div>
+      </div>
+      <div class="col-card">
+        <div class="col-card-header" style="background:var(--blue)">门店专属服务<br><span style="font-size:11px; font-weight:400;">Shop Exclusive Service</span></div>
+        <div class="col-card-body">
+          <ul>
+            <li>一站式服务体验</li>
+            <li>门店帮查件、帮理赔</li>
+            <li>现场解决问题和需求</li>
+            <li>买了产品 = 有专人照顾</li>
+            <li>升级服务体验</li>
+          </ul>
+        </div>
+        <div class="col-card-footer" style="color:var(--blue)">「到店享，有人管」</div>
+      </div>
+    </div>
+
+    <div class="note">注：以上卖点聚焦前端服务和客户感知，不涉及后端运营质量承诺。Speed为默认包含服务。</div>
+  </div>
+</div>
+
+<!-- P7: 理赔流程 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">P7</span>
+    <span class="slide-title">理赔流程：现有SOP可支撑 <span class="slide-title-en">Claim Process</span></span>
+  </div>
+  <div class="slide-body">
+
+    <div class="two-col">
+      <div style="border:1px solid var(--gold); border-radius:8px; overflow:hidden;">
+        <div style="background:var(--gold); color:white; padding:10px 16px; font-weight:700;">Speed 超时理赔 <span style="font-size:12px; font-weight:400;">Over-SLA Claim</span></div>
+        <div style="padding:16px;">
+          <p><strong>触发：</strong>包裹超出承诺时效</p>
+          <p class="en">Trigger: Parcel exceeds SLA</p>
+          <br>
+          <p><strong>赔付：</strong>退还全额运费，直赔寄件人</p>
+          <p class="en">Full freight refund to sender</p>
+          <br>
+          <p><strong>流程：</strong></p>
+          <p>系统自动识别超时 ›› 推送通知寄件人 ›› 寄件人申请 ›› 审批 ›› 直赔</p>
+        </div>
+      </div>
+      <div style="border:1px solid var(--green); border-radius:8px; overflow:hidden;">
+        <div style="background:var(--green); color:white; padding:10px 16px; font-weight:700;">Care 保价理赔 <span style="font-size:12px; font-weight:400;">Insurance Claim</span></div>
+        <div style="padding:16px;">
+          <p><strong>赔付上限：</strong>最高 <strong>5,000 THB</strong></p>
+          <p class="en">Max 5,000 THB (industry: 2,000)</p>
+          <br>
+          <p><strong>流程：</strong><span style="color:var(--green); font-weight:700;">采用现有标准理赔SOP，无需调整</span></p>
+          <p class="en">Uses existing standard claim SOP, no changes needed</p>
+          <br>
+          <p><strong>时限：</strong>寄件后7天内提交，7-14工作日审核</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== 附录 Appendix ==================== -->
+
+<div style="margin-top:40px; padding-top:20px; border-top:3px solid var(--navy);">
+  <h2 style="color:var(--navy); font-size:20px; margin-bottom:16px;">附录 Appendix</h2>
+</div>
+
+<!-- 附录: 门店收入对比 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">附录</span>
+    <span class="slide-title">Flash VIP 门店收入全面领先竞对 <span class="slide-title-en">Flash VIP Shop Margin Leads All Competitors</span></span>
+  </div>
+  <div class="slide-body">
+
+    <div class="callout" style="background:#f0f1f5; border:1px solid var(--navy);">
+      <strong>计算公式：</strong>门店总收入 = 原价 × 返点% + 佣金（佣金 = 加价 - Flash保障成本）<br>
+      <span class="en">Shop Total = Original Price × Rebate% + Commission (Commission = Price Increase - Flash Coverage Cost)</span>
+    </div>
+
+    <h3>BKK 曼谷 — 门店总收入对比（THB/单）</h3>
+    <table>
+      <tr><th>公斤段 kg</th><th style="background:var(--green); color:white;">Flash VIP</th><th>TP</th><th>KEX</th></tr>
+      <tr><td>≤ 1</td><td class="flash" style="text-align:center;"><strong>11</strong></td><td>6</td><td>5</td></tr>
+      <tr><td>≤ 2</td><td class="flash" style="text-align:center;"><strong>12</strong></td><td>7</td><td>6</td></tr>
+      <tr><td>≤ 3</td><td class="flash" style="text-align:center;"><strong>14</strong></td><td>8</td><td>2</td></tr>
+      <tr><td>≤ 4</td><td class="flash" style="text-align:center;"><strong>18</strong></td><td>11</td><td>6</td></tr>
+      <tr><td>≤ 5</td><td class="flash" style="text-align:center;"><strong>21</strong></td><td>16</td><td>11</td></tr>
+    </table>
+
+    <h3>UPC 外府 — 门店总收入对比（THB/单）</h3>
+    <table>
+      <tr><th>公斤段 kg</th><th style="background:var(--green); color:white;">Flash VIP</th><th>TP</th><th>KEX</th></tr>
+      <tr><td>≤ 1</td><td class="flash" style="text-align:center;"><strong>9</strong></td><td>6</td><td>9</td></tr>
+      <tr><td>≤ 2</td><td class="flash" style="text-align:center;"><strong>12</strong></td><td>7</td><td>10</td></tr>
+      <tr><td>≤ 3</td><td class="flash" style="text-align:center;"><strong>16</strong></td><td>8</td><td>6</td></tr>
+      <tr><td>≤ 4</td><td class="flash" style="text-align:center;"><strong>18</strong></td><td>11</td><td>10</td></tr>
+      <tr><td>≤ 5</td><td class="flash" style="text-align:center;"><strong>21</strong></td><td>16</td><td>15</td></tr>
+    </table>
+
+    <h3>SP 同省 — 门店总收入对比（THB/单）</h3>
+    <table>
+      <tr><th>公斤段 kg</th><th style="background:var(--green); color:white;">Flash VIP</th><th>TP</th><th>KEX</th></tr>
+      <tr><td>≤ 1</td><td class="flash" style="text-align:center;"><strong>8</strong></td><td>4</td><td>5</td></tr>
+      <tr><td>≤ 2</td><td class="flash" style="text-align:center;"><strong>10</strong></td><td>6</td><td>6</td></tr>
+      <tr><td>≤ 3</td><td class="flash" style="text-align:center;"><strong>13</strong></td><td>9</td><td>2</td></tr>
+      <tr><td>≤ 4</td><td class="flash" style="text-align:center;"><strong>16</strong></td><td>11</td><td>6</td></tr>
+      <tr><td>≤ 5</td><td class="flash" style="text-align:center;"><strong>19</strong></td><td>14</td><td>11</td></tr>
+    </table>
+
+    <div class="callout callout-green">
+      <h4>结论 Key Takeaways</h4>
+      <p><strong>BKK 1-5kg：</strong><span style="color:var(--green); font-weight:700;">Flash VIP门店收入全面领先，最多领先TP 6 THB</span></p>
+      <p><strong>UPC 1-5kg：</strong><span style="color:var(--green); font-weight:700;">3kg起全面领先；1kg与KEX持平</span></p>
+      <p><strong>SP 1-5kg：</strong><span style="color:var(--green); font-weight:700;">全面领先TP和KEX</span></p>
+      <br>
+      <p style="color:var(--green); font-weight:700; font-size:15px;">Flash VIP让门店在绝大多数公斤段和区域都能赚得比竞对更多，门店有动力主推</p>
+    </div>
+  </div>
+</div>
+
+<!-- 附录: 推进时间表 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">附录</span>
+    <span class="slide-title">推进时间表 <span class="slide-title-en">Preparation Timeline</span></span>
+  </div>
+  <div class="slide-body">
+
+    <!-- 时间轴 -->
+    <div style="position:relative; padding:20px 0 0;">
+
+      <!-- 阶段标签 -->
+      <div style="display:flex; margin-bottom:12px;">
+        <div style="flex:1; text-align:center; background:var(--orange); color:white; padding:8px 0; border-radius:6px 0 0 6px; font-weight:700; font-size:14px;">
+          Research the Solution
+        </div>
+        <div style="flex:1; text-align:center; background:var(--blue); color:white; padding:8px 0; border-radius:0 6px 6px 0; font-weight:700; font-size:14px;">
+          Implementation & Product Launch
+        </div>
+      </div>
+
+      <!-- 时间标签 -->
+      <div style="display:flex; margin-bottom:4px;">
+        <div style="flex:1; text-align:center; font-weight:700; font-size:15px; color:var(--navy);">4月 April</div>
+        <div style="flex:1; text-align:center; font-weight:700; font-size:15px; color:var(--navy);">5月起 May Onward</div>
+      </div>
+      <div style="display:flex; margin-bottom:4px;">
+        <div style="flex:1; text-align:center; font-size:12px; color:var(--text-mid);">Develop basic Proposal</div>
+        <div style="flex:0.6; text-align:center; font-size:12px; color:var(--text-mid);">Prepare System & Agreement</div>
+        <div style="flex:0.4; text-align:center;">
+          <span style="background:var(--blue); color:white; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:600;">As soon as possible</span>
+        </div>
+      </div>
+
+      <!-- 时间轴线 -->
+      <div style="position:relative; height:4px; background:var(--navy); margin:16px 0; border-radius:2px;">
+        <div style="position:absolute; left:0; top:-4px; width:12px; height:12px; background:var(--navy); border-radius:50%;"></div>
+        <div style="position:absolute; left:50%; top:-4px; width:12px; height:12px; background:var(--navy); border-radius:50%; transform:translateX(-50%);"></div>
+        <div style="position:absolute; right:0; top:-6px; width:0; height:0; border-top:8px solid transparent; border-bottom:8px solid transparent; border-left:12px solid var(--navy);"></div>
+      </div>
+
+      <!-- 事件行 -->
+      <div style="display:flex; gap:8px;">
+
+        <!-- 左半：4月事件 -->
+        <div style="flex:1;">
+          <table style="font-size:12px; margin:0;">
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--gold-light); color:var(--orange); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">25/04</span> Decision Making — 确定实施计划</td></tr>
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--gold-light); color:var(--orange); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">27/04</span> 调研MYSAVE/SABUY — 分析可行性</td></tr>
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--gold-light); color:var(--orange); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">28/04</span> 向CMO汇报初稿 — 数据计算确认</td></tr>
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--gold-light); color:var(--orange); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">29/04</span> 合作方返点诉求对接 — 数据汇总</td></tr>
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--gold-light); color:var(--orange); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">30/04</span> Flash Home讨论 — 收集反馈</td></tr>
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--gold-light); color:var(--orange); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">01/05</span> 方案整理准备</td></tr>
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--gold-light); color:var(--orange); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">04/05</span> 向CMO汇报最终版本</td></tr>
+          </table>
+        </div>
+
+        <!-- 右半：5月起事件 -->
+        <div style="flex:1;">
+          <table style="font-size:12px; margin:0;">
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--blue-light); color:var(--blue); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">系统</span> 超时理赔改为直赔寄件人</td></tr>
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--blue-light); color:var(--blue); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">系统</span> 超时理赔申请弹窗功能</td></tr>
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--green-light); color:var(--green); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">合同</span> 新条款准备（法务流程）</td></tr>
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--green-light); color:var(--green); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">渠道</span> 与平台沟通推广安排</td></tr>
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--green-light); color:var(--green); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">渠道</span> 门店宣导与培训</td></tr>
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--gold-light); color:var(--gold); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">上线</span> 产品上线 — 3个月观察期</td></tr>
+            <tr><td style="border:none; padding:3px 8px; text-align:left;"><span style="background:var(--gold-light); color:var(--gold); padding:1px 6px; border-radius:3px; font-weight:600; font-size:11px;">上线</span> 发现问题、评估风险、持续优化</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 附录: UPC 1-2kg 定价策略 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">附录</span>
+    <span class="slide-title">UPC 1-2kg 定价策略 <span class="slide-title-en">UPC Low-Weight Pricing Strategy</span></span>
+  </div>
+  <div class="slide-body">
+
+    <div class="callout callout-gold">
+      <strong>UPC 1-2kg 当前售价已高于竞对，加价空间有限。但为覆盖Flash保障成本并保证门店收益，我们仍需提价。</strong>
+    </div>
+
+    <p style="margin-bottom:16px;">UPC 1-2kg 的VIP定价需同时覆盖以下两项：</p>
+    <table>
+      <tr><th></th><th>1 kg</th><th>2 kg</th><th style="text-align:left;">说明</th></tr>
+      <tr><td>Flash保障成本</td><td>3</td><td>3</td><td style="text-align:left; font-weight:400; color:var(--text-mid)">Speed 2 + Care 1，不可压缩</td></tr>
+      <tr><td>门店佣金</td><td>3</td><td>5</td><td style="text-align:left; font-weight:400; color:var(--text-mid)">保证门店有动力卖VIP</td></tr>
+      <tr class="gap" style="font-weight:700;"><td>合计需覆盖</td><td>6</td><td>8</td><td style="text-align:left;">终端售价需在现有基础上至少加价的幅度</td></tr>
+    </table>
+
+    <h3>两种方案对比</h3>
+    <div class="two-col">
+      <div style="border:2px solid var(--green); border-radius:8px; overflow:hidden;">
+        <div style="background:var(--green); color:white; padding:10px 16px; font-weight:700;">
+          方案A：提高终端售价（建议）
+        </div>
+        <div style="padding:16px;">
+          <p style="color:var(--text-mid); margin-bottom:8px;">1kg: 33 → <strong>39</strong>（+6）｜2kg: 38 → <strong>46</strong>（+8）</p>
+          <p class="pros">✓ 逻辑透明，加价部分全部用于保障成本 + 门店佣金</p>
+          <p class="pros">✓ 不依赖第三方，Flash自主可控</p>
+          <p class="pros">✓ 消费者获得Speed + Care服务升级，加价有对价</p>
+          <p class="cons">✗ 终端价与竞对差距进一步拉大</p>
+        </div>
+      </div>
+
+      <div style="border:2px solid var(--text-light); border-radius:8px; overflow:hidden;">
+        <div style="background:var(--text-light); color:white; padding:10px 16px; font-weight:700;">
+          方案B：由Mamasung承担部分成本
+        </div>
+        <div style="padding:16px;">
+          <p style="color:var(--text-mid); margin-bottom:8px;">终端售价不变或少加，缺口由Mamasung利润中补贴</p>
+          <p class="pros">✓ 终端价格更低，消费者更容易接受</p>
+          <p class="cons">✗ 需与Mamasung协商，推进不可控</p>
+          <p class="cons">✗ Mamasung利润空间有限，可持续性存疑</p>
+          <p class="cons">✗ 增加渠道合作复杂度</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="background:var(--green-light); border:1px solid var(--green);">
+      <strong>建议采用方案A。</strong>虽然UPC 1-2kg终端价高于竞对，但门店收入有保障、门店有推力，用服务升级和门店主动推荐弥补价格差距。
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+</body>
+</html>
